@@ -1,0 +1,14 @@
+services:
+  celery_worker:
+    container_name: celery_worker
+    image: farquest/celery_worker
+    build: .
+    env_file:
+      - .env
+    restart: unless-stopped
+    
+
+
+
+
+
