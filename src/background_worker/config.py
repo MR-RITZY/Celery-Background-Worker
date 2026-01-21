@@ -1,5 +1,4 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import EmailStr
 from typing import Literal
 
 class Settings(BaseSettings):
@@ -13,6 +12,7 @@ class Settings(BaseSettings):
     RABBITMQ_PASSWORD: str
     RABBITMQ_HOST: str
     RABBITMQ_PORT: str
+    RABBITMQ_DB: str
     RESEND_API_KEY: str
     MAIL_FROM: str
     B2_APP_KEY_ID: str
@@ -20,7 +20,8 @@ class Settings(BaseSettings):
     B2_BUCKET: str
     B2_S3_ENDPOINT: str
 
+
     
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=".env-prod", extra="ignore")
 
 settings = Settings()
